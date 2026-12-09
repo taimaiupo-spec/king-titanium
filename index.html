@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>King Titanium · Chọn xe – Chốt đơn</title>
+<style>
+:root{
+  --nen:#0f1114; --the:#181b20; --the2:#20242b; --vien:#2c313a;
+  --chu:#eef0f3; --mo:#9aa2ad; --cam:#ff8a1f; --tim:#7c6cff; --xanh:#2fd3a0; --do:#ff5a5a;
+  --titan:linear-gradient(110deg,#ffb35c 0%,#ff7a3d 30%,#b86bff 62%,#4fa8ff 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--nen);color:var(--chu);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.45}
+.khung{max-width:520px;margin:0 auto;padding:0 16px 120px}
+header{padding:22px 0 14px;display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--titan);display:grid;place-items:center;font-weight:900;color:#111;font-size:18px;letter-spacing:-1px}
+header h1{font-size:19px;font-weight:800;letter-spacing:.3px}
+header p{font-size:13px;color:var(--mo)}
+.dai{height:4px;border-radius:4px;background:var(--titan);margin:4px 0 18px}
+.cam-ket{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.cam-ket div{background:var(--the);border:1px solid var(--vien);border-radius:12px;padding:10px 8px;font-size:12px;color:var(--mo);text-align:center}
+.cam-ket b{display:block;color:var(--chu);font-size:13px;margin-bottom:2px}
+.buoc{background:var(--the);border:1px solid var(--vien);border-radius:16px;padding:16px;margin-bottom:14px}
+.buoc.an{display:none}
+.buoc h2{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;gap:8px;align-items:center}
+.so{width:24px;height:24px;border-radius:50%;background:var(--cam);color:#111;display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
+.luoi{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.luoi.mot{grid-template-columns:1fr}
+.chon{background:var(--the2);border:1.5px solid var(--vien);border-radius:12px;padding:12px;color:var(--chu);font-size:14px;text-align:left;cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s}
+.chon:hover{border-color:#4a515c}
+.chon.dang{border-color:var(--cam);background:#2a2018}
+.chon small{display:block;color:var(--mo);font-size:12px;margin-top:2px}
+.chon .gia{display:block;font-weight:800;font-size:17px;margin-top:6px}
+.chon.titan .gia{background:var(--titan);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tim-xe{width:100%;background:var(--the2);border:1.5px solid var(--vien);border-radius:12px;padding:12px;color:var(--chu);font-size:15px;margin-bottom:10px;font-family:inherit}
+.nhom-ten{font-size:12px;color:var(--mo);margin:10px 2px 6px;text-transform:uppercase;letter-spacing:.6px}
+label{display:block;font-size:13px;color:var(--mo);margin:10px 0 4px}
+input,textarea{width:100%;background:var(--the2);border:1.5px solid var(--vien);border-radius:10px;padding:12px;color:var(--chu);font-size:16px;font-family:inherit}
+input:focus,textarea:focus,.tim-xe:focus{outline:none;border-color:var(--cam)}
+textarea{min-height:70px;resize:vertical}
+.loi{color:var(--do);font-size:13px;margin-top:6px;min-height:18px}
+.tong{background:var(--the2);border-radius:12px;padding:12px;font-size:14px}
+.tong .dong{display:flex;justify-content:space-between;padding:4px 0}
+.tong .dong.lon{border-top:1px dashed var(--vien);margin-top:6px;padding-top:10px;font-weight:800;font-size:16px}
+.tong .coc{color:var(--cam)}
+.nut{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;text-align:center;text-decoration:none}
+.nut.chinh{background:var(--cam);color:#111}
+.nut.chinh:disabled{opacity:.4;cursor:not-allowed}
+.nut.phu{background:transparent;border:1.5px solid var(--vien);color:var(--chu);font-size:15px;font-weight:600;margin-top:10px}
+.day-duoi{position:fixed;left:0;right:0;bottom:0;background:rgba(15,17,20,.94);backdrop-filter:blur(8px);border-top:1px solid var(--vien);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.day-duoi .trong{max-width:520px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.day-duoi .tien{flex:1;font-size:13px;color:var(--mo)}
+.day-duoi .tien b{display:block;color:var(--chu);font-size:17px}
+.day-duoi .nut{width:auto;padding:14px 22px;font-size:16px}
+.re{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.re a{display:block;background:var(--the);border:1px solid var(--vien);border-radius:12px;padding:12px;color:var(--chu);text-decoration:none;font-size:13px}
+.re a b{display:block;font-size:14px;margin-bottom:2px}
+.ket{text-align:center}
+.ket .ma{font-size:13px;color:var(--mo)}
+.ket .ma b{color:var(--chu);font-size:18px;letter-spacing:1px}
+.qr{background:#fff;border-radius:16px;padding:14px;width:260px;max-width:100%;margin:14px auto;display:block}
+.qr img{width:100%;display:block}
+.qr-mau{width:232px;height:232px;margin:0 auto;border:3px dashed #bbb;border-radius:10px;display:grid;place-items:center;color:#666;font-size:14px;padding:16px;text-align:center}
+.ck{background:var(--the2);border-radius:12px;padding:12px;text-align:left;font-size:14px;margin-top:6px}
+.ck .dong{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+.ck .dong span:last-child{font-weight:700;text-align:right}
+.chep{background:none;border:1px solid var(--vien);color:var(--chu);border-radius:8px;padding:2px 8px;font-size:12px;margin-left:6px;cursor:pointer}
+.ghi-chu{font-size:13px;color:var(--mo);margin-top:12px}
+.the-thu{background:#3a2a10;border:1px solid #6b4a14;color:#ffcf8a;border-radius:10px;padding:8px 12px;font-size:12px;margin-bottom:14px}
+.tele{background:#14202b;border:1px solid #23415c;border-radius:12px;padding:12px;text-align:left;font-size:13px;white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace;color:#cfe6ff;margin-top:12px}
+.dai-anh{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 16px;padding:0 16px 4px}
+.dai-anh img{height:190px;width:auto;border-radius:12px;scroll-snap-align:start;flex:none;background:var(--the2)}
+.dai-anh::-webkit-scrollbar{display:none}
+.chon .anh{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;margin-bottom:8px;background:#111}
+.anh-tong{width:64px;height:84px;object-fit:cover;border-radius:8px;float:right;margin:0 0 6px 10px}
+.mau-gc{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 4px}
+.mau-gc img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+footer{font-size:12px;color:var(--mo);text-align:center;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="khung">
+  <header>
+    <div class="logo">KT</div>
+    <div><h1>KING TITANIUM</h1><p>Cổ pô Titan · Inox 304 · giá gốc tận xưởng</p></div>
+  </header>
+  <div class="dai"></div>
+  <div id="theThu" class="the-thu" hidden>Bản thử: chưa nối tài khoản ngân hàng thật và chưa gửi đơn đi đâu cả.</div>
+
+  <div class="dai-anh" aria-label="Ảnh hàng thật tại xưởng">
+    <img src="anh/sh-350-titan.jpg" alt="Cổ titan SH 350" loading="lazy">
+    <img src="anh/satria-titan.jpg" alt="Cổ titan Satria" loading="lazy">
+    <img src="anh/ab-160-titan.jpg" alt="Cổ titan AB 160" loading="lazy">
+    <img src="anh/exciter-155-inox.jpg" alt="Cổ inox Exciter 155" loading="lazy">
+    <img src="anh/vision-moi-titan.jpg" alt="Cổ titan Vision mới" loading="lazy">
+    <img src="anh/wave-dream-32-titan.jpg" alt="Cổ titan Wave nhỏ, Dream size 32" loading="lazy">
+    <img src="anh/future-led-inox.jpg" alt="Cổ inox Future Led" loading="lazy">
+  </div>
+
+  <div class="cam-ket">
+    <div><b>Vừa khít lỗ zin</b>không cần chế</div>
+    <div><b>Kiểm hàng</b>rồi mới trả phần còn lại</div>
+    <div><b>Hoàn 100%</b>hàng lỗi trong 7 ngày</div>
+  </div>
+
+  <!-- BƯỚC 1: xe -->
+  <section class="buoc" id="b1">
+    <h2><span class="so">1</span>Xe anh đời gì?</h2>
+    <input class="tim-xe" id="timXe" placeholder="Gõ tên xe: Exciter, AB, Wave…" autocomplete="off">
+    <div id="dsXe"></div>
+  </section>
+
+  <!-- BƯỚC 2: loại cổ (chỉ hiện khi xe có nhiều loại) -->
+  <section class="buoc an" id="b2">
+    <h2><span class="so">2</span>Xe anh dùng loại cổ nào?</h2>
+    <div class="luoi mot" id="dsLoai"></div>
+  </section>
+
+  <!-- BƯỚC 3: chất liệu -->
+  <section class="buoc an" id="b3">
+    <h2><span class="so" id="soB3">3</span>Chọn chất liệu</h2>
+    <div class="luoi" id="dsChatLieu"></div>
+    <p class="ghi-chu">Titan nhẹ hơn, chạy nóng lên ngả ánh vàng tím. Inox 304 cứng cáp, bảo hành rỉ sét trọn đời.</p>
+  </section>
+
+  <!-- BƯỚC 4: nhận hàng -->
+  <section class="buoc an" id="b4">
+    <h2><span class="so" id="soB4">4</span>Anh nhận hàng thế nào?</h2>
+    <div class="luoi">
+      <button class="chon" data-nhan="ship"><b>Ship tận nhà</b><small>J&amp;T · phí 30.000 đ</small></button>
+      <button class="chon" data-nhan="gan"><b>Gắn tại xưởng</b><small>công gắn 150.000 đ</small></button>
+    </div>
+  </section>
+
+  <!-- BƯỚC 5: thông tin -->
+  <section class="buoc an" id="b5">
+    <h2><span class="so" id="soB5">5</span>Thông tin nhận hàng</h2>
+    <label for="ten">Tên người nhận</label>
+    <input id="ten" autocomplete="name">
+    <label for="sdt">Số điện thoại</label>
+    <input id="sdt" type="tel" inputmode="tel" autocomplete="tel">
+    <div id="oDiaChi">
+      <label for="diaChi">Địa chỉ nhận hàng</label>
+      <textarea id="diaChi" autocomplete="street-address" placeholder="Số nhà, đường, phường/xã, tỉnh/thành"></textarea>
+    </div>
+    <label for="ghiChu">Ghi chú (không bắt buộc)</label>
+    <input id="ghiChu" placeholder="Ví dụ: giao giờ hành chính">
+    <div class="loi" id="loi"></div>
+    <div class="tong" id="tong"></div>
+  </section>
+
+  <!-- KẾT QUẢ -->
+  <section class="buoc an ket" id="bKet">
+    <h2 style="justify-content:center">✅ Đã lên đơn</h2>
+    <p class="ma">Mã đơn của anh<br><b id="maDon"></b></p>
+    <p style="margin-top:12px">Chuyển cọc <b class="coc" id="soCoc"></b> để xưởng giữ hàng cho anh</p>
+    <div class="qr" id="qr"></div>
+    <div class="ck" id="ck"></div>
+    <p class="ghi-chu">Chuyển xong anh không cần làm gì thêm. Nhân viên xưởng kiểm tiền rồi gọi xác nhận cho anh. Phần còn lại anh kiểm hàng ok rồi mới chuyển.</p>
+    <a class="nut phu" id="zaloLe" target="_blank" rel="noopener">Cần hỏi thêm? Nhắn Zalo xưởng</a>
+    <div id="teleMau"></div>
+  </section>
+
+  <!-- ĐƯỜNG RẼ -->
+  <section id="reNhanh">
+    <div class="re">
+      <a href="#" id="reGiaCong"><b>Xe không có trong danh sách?</b>Làm cổ riêng theo xe</a>
+      <a href="#" id="reSi"><b>Khách sỉ, chủ tiệm?</b>Nhắn Zalo sỉ</a>
+    </div>
+  </section>
+
+  <!-- GIA CÔNG -->
+  <section class="buoc an" id="bGiaCong">
+    <h2>Làm cổ riêng theo xe</h2>
+    <p class="ghi-chu" style="margin:0 0 6px">Bên em gia công riêng theo xe, khoảng 2–3 ngày có hàng. Hàng gia công cọc ít nhất 50% giá trị đơn. Anh để lại thông tin, thợ xưởng gọi báo giá chính xác cho anh.</p>
+    <p class="ghi-chu" style="margin:0">Một số mẫu xưởng đã làm:</p>
+    <div class="mau-gc">
+      <img src="anh/lead-4-van-titan.jpg" alt="Cổ titan Lead 4 van" loading="lazy">
+      <img src="anh/future-neo-inox.jpg" alt="Cổ inox Future Neo" loading="lazy">
+      <img src="anh/vespa-primavera-27-inox.jpg" alt="Cổ inox Vespa Primavera size 27" loading="lazy">
+      <img src="anh/sirius-co-32-inox.jpg" alt="Cổ inox Sirius cơ size 32" loading="lazy">
+    </div>
+    <label for="gcXe">Xe anh đời gì, năm mấy?</label>
+    <input id="gcXe">
+    <label for="gcTen">Tên anh</label>
+    <input id="gcTen">
+    <label for="gcSdt">Số điện thoại</label>
+    <input id="gcSdt" type="tel" inputmode="tel">
+    <div class="loi" id="gcLoi"></div>
+    <button class="nut chinh" id="gcGui">Gửi cho thợ xưởng</button>
+    <div id="gcKet"></div>
+  </section>
+
+  <footer>King Titanium · Hàng lỗi hoàn tiền 100% kể cả phí ship trong 7 ngày · Inox 304 bảo hành rỉ sét trọn đời</footer>
+</div>
+
+<div class="day-duoi" id="dayDuoi">
+  <div class="trong">
+    <div class="tien" id="tienDuoi">Chọn xe để xem giá</div>
+    <button class="nut chinh" id="nutChot" disabled>Chốt đơn</button>
+  </div>
+</div>
+
+<script src="cau-hinh.js"></script>
+<script>
+/* ===== BẢNG GIÁ (nguồn: tin-nhan/kich-ban-tra-loi-tu-dong.md bản 4) ===== */
+const NHOM = {
+  A:{ten:"Cổ size 27",           titan:500000, inox:250000},
+  B:{ten:"Cổ size 27",           titan:520000, inox:280000},
+  C:{ten:"Cổ size 32",           titan:550000, inox:300000},
+  D:{ten:"Cổ form dài 32-32",    titan:620000, inox:350000},
+  E:{ten:"Cổ form dài 32-38",    titan:750000, inox:400000},
+  F:{ten:"Cổ 2 khúc gắn lon zin",titan:1200000,inox:650000},
+  G:{ten:"Cổ size 32",           titan:900000, inox:370000},
+};
+// mỗi xe: tên hiển thị, hãng, danh sách nhóm có thể chọn
+const XE = [
+  ["Wave nhỏ","Honda",["A","C"]], ["Wave 110","Honda",["A"]], ["Dream","Honda",["A","C"]],
+  ["Future Led","Honda",["B"]], ["AB 110","Honda",["B"]], ["AB 125","Honda",["B"]], ["AB 125 4 van","Honda",["B"]],
+  ["AB 150","Honda",["B"]], ["AB 160","Honda",["B"]], ["Vario 2017","Honda",["B"]], ["Vario 150","Honda",["B"]],
+  ["Vario 160","Honda",["B"]], ["Vision cũ","Honda",["B"]], ["Vision mới","Honda",["B"]], ["SH","Honda",["B"]],
+  ["SH Mode","Honda",["B"]], ["SH 350","Honda",["G"]], ["Winner","Honda",["C","F"]], ["Sonic","Honda",["C","F"]],
+  ["Exciter 2010","Yamaha",["C"]], ["Exciter 2011","Yamaha",["C"]], ["Exciter 150","Yamaha",["C","D","E","F"]],
+  ["Exciter 155","Yamaha",["C"]], ["Sirius cơ","Yamaha",["A"]], ["Sirius Fi","Yamaha",["B"]],
+  ["Satria","Suzuki",["C","D","F"]],
+];
+const LOAI_MO_TA = {
+  "Exciter 150|F":"2 khúc gắn lon zin (32-51)",
+  "Wave nhỏ|C":"Cổ size 32", "Dream|C":"Cổ size 32",
+};
+/* ===== ẢNH (nguồn: zip "King titanium" anh Tài gửi 2026-12-09, chữ trên ảnh ghi tên xe) ===== */
+const ANH = {
+  "Wave nhỏ|A":["wave-dream-27-titan","wave-dream-27-inox"], "Dream|A":["wave-dream-27-titan","wave-dream-27-inox"],
+  "Wave nhỏ|C":["wave-dream-32-titan","wave-dream-32-inox"], "Dream|C":["wave-dream-32-titan","wave-dream-32-inox"],
+  "Wave 110|A":["wave-110-titan","wave-110-inox"], "Future Led|B":["future-led-titan","future-led-inox"],
+  "AB 110|B":["ab-110-titan",null], "AB 125|B":["ab-2-van-2013-2019-titan",null], "AB 125 4 van|B":["ab-125-4-van-titan",null],
+  "AB 160|B":["ab-160-titan","ab-160-inox"], "Vario 2017|B":["vario-titan",null], "Vario 150|B":["vario-titan","vision-moi-vario-inox"],
+  "Vario 160|B":["vario-titan",null], "Vision cũ|B":["vision-cu-titan","vision-cu-inox"], "Vision mới|B":["vision-moi-titan","vision-moi-vario-inox"],
+  "SH|B":["sh-2020-2026-titan",null], "SH 350|G":["sh-350-titan",null],
+  "Exciter 2010|C":[null,"exciter-2010-inox"], "Exciter 2011|C":[null,"exciter-2011-inox"], "Exciter 150|C":[null,"exciter-150-inox"],
+  "Exciter 155|C":[null,"exciter-155-inox"], "Sirius cơ|A":[null,"sirius-co-27-inox"], "Satria|C":["satria-titan",null],
+};
+function anh(chat){ const a = ANH[don.xe+"|"+don.nhom]; const f = a && a[chat==="titan"?0:1]; return f ? "anh/"+f+".jpg" : null; }
+const PHI_SHIP = 30000, CONG_GAN = 150000;
+const CH = window.CAU_HINH || {};
+const COC = CH.coc || 100000;
+
+const $ = s => document.querySelector(s);
+const tien = n => n.toLocaleString("vi-VN") + " đ";
+const bo = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").toLowerCase();
+const don = {xe:null, nhom:null, chat:null, nhan:null};
+
+if (!CH.urlNhanDon || !CH.soTaiKhoan){
+  $("#theThu").textContent = "Bản thử: " + [!CH.soTaiKhoan && "chưa nối tài khoản nhận cọc", !CH.urlNhanDon && "đơn chưa gửi về xưởng"].filter(Boolean).join(", ") + ".";
+  $("#theThu").hidden = false;
+}
+
+/* ===== BƯỚC 1 ===== */
+function veXe(loc=""){
+  const q = bo(loc.trim());
+  const hang = {};
+  XE.filter(x => !q || bo(x[0]).includes(q) || bo(x[1]).includes(q))
+    .forEach(x => (hang[x[1]] ||= []).push(x));
+  let h = "";
+  for (const [ten, ds] of Object.entries(hang)){
+    h += `<div class="nhom-ten">${ten}</div><div class="luoi">`;
+    ds.forEach(x => h += `<button class="chon${don.xe===x[0]?" dang":""}" data-xe="${x[0]}">${x[0]}</button>`);
+    h += `</div>`;
+  }
+  if (!h) h = `<p class="ghi-chu">Chưa có xe này trong bảng giá. Anh bấm "Làm cổ riêng theo xe" bên dưới nha.</p>`;
+  $("#dsXe").innerHTML = h;
+}
+$("#timXe").addEventListener("input", e => veXe(e.target.value));
+$("#dsXe").addEventListener("click", e => {
+  const b = e.target.closest("[data-xe]"); if(!b) return;
+  don.xe = b.dataset.xe; don.nhom = null; don.chat = null;
+  veXe($("#timXe").value);
+  const ds = XE.find(x => x[0]===don.xe)[2];
+  if (ds.length === 1){ don.nhom = ds[0]; $("#b2").classList.add("an"); }
+  else { veLoai(ds); $("#b2").classList.remove("an"); }
+  danhSo(ds.length > 1);
+  veChatLieu(); capNhat();
+  (ds.length>1 ? $("#b2") : $("#b3")).scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+/* ===== BƯỚC 2 ===== */
+function tenLoai(xe, n){ return LOAI_MO_TA[xe+"|"+n] || NHOM[n].ten; }
+function veLoai(ds){
+  $("#dsLoai").innerHTML = ds.map(n => `<button class="chon${don.nhom===n?" dang":""}" data-nhom="${n}">
+    <b>${tenLoai(don.xe,n)}</b><small>Titan ${tien(NHOM[n].titan)} · Inox ${tien(NHOM[n].inox)}</small></button>`).join("")
+    + `<p class="ghi-chu">Không chắc loại nào? Chọn đại một loại, nhân viên gọi xác nhận lại với anh trước khi gửi.</p>`;
+}
+$("#dsLoai").addEventListener("click", e => {
+  const b = e.target.closest("[data-nhom]"); if(!b) return;
+  don.nhom = b.dataset.nhom; don.chat = null;
+  veLoai(XE.find(x=>x[0]===don.xe)[2]); veChatLieu(); capNhat();
+  $("#b3").scrollIntoView({behavior:"smooth", block:"start"});
+});
+function danhSo(coB2){
+  const d = coB2 ? 0 : -1;
+  $("#soB3").textContent = 3+d; $("#soB4").textContent = 4+d; $("#soB5").textContent = 5+d;
+}
+
+/* ===== BƯỚC 3 ===== */
+function veChatLieu(){
+  if (!don.nhom){ $("#b3").classList.add("an"); return; }
+  const n = NHOM[don.nhom];
+  $("#dsChatLieu").innerHTML = `
+    <button class="chon titan${don.chat==="titan"?" dang":""}" data-chat="titan">${anh("titan")?`<img class="anh" src="${anh("titan")}" alt="Cổ titan ${don.xe}">`:""}<b>Titan</b><small>nhẹ, lên màu đẹp</small><span class="gia">${tien(n.titan)}</span></button>
+    <button class="chon${don.chat==="inox"?" dang":""}" data-chat="inox">${anh("inox")?`<img class="anh" src="${anh("inox")}" alt="Cổ inox ${don.xe}">`:""}<b>Inox 304</b><small>cứng cáp, khó gỉ</small><span class="gia">${tien(n.inox)}</span></button>`;
+  $("#b3").classList.remove("an");
+}
+$("#dsChatLieu").addEventListener("click", e => {
+  const b = e.target.closest("[data-chat]"); if(!b) return;
+  don.chat = b.dataset.chat; veChatLieu(); capNhat();
+  $("#b4").classList.remove("an");
+  if (!don.nhan) $("#b4").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+/* ===== BƯỚC 4 ===== */
+$("#b4").addEventListener("click", e => {
+  const b = e.target.closest("[data-nhan]"); if(!b) return;
+  don.nhan = b.dataset.nhan;
+  $("#b4").querySelectorAll("[data-nhan]").forEach(x => x.classList.toggle("dang", x===b));
+  $("#oDiaChi").style.display = don.nhan==="ship" ? "" : "none";
+  $("#b5").classList.remove("an"); capNhat();
+  $("#b5").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+/* ===== TÍNH TIỀN ===== */
+function tinh(){
+  if (!don.nhom || !don.chat) return null;
+  const gia = NHOM[don.nhom][don.chat];
+  const phu = don.nhan==="ship" ? PHI_SHIP : don.nhan==="gan" ? CONG_GAN : 0;
+  const tong = gia + phu;
+  return {gia, phu, tong, coc:COC, conLai: tong - COC};
+}
+function capNhat(){
+  const t = tinh();
+  if (!t){ $("#tienDuoi").innerHTML = don.xe ? `<b>${don.xe}</b>Chọn tiếp loại cổ, chất liệu` : "Chọn xe để xem giá"; $("#nutChot").disabled = true; return; }
+  $("#tienDuoi").innerHTML = `<b>${tien(t.tong)}</b>Cọc trước ${tien(t.coc)}`;
+  $("#nutChot").disabled = !don.nhan;
+  if (don.nhan){
+    const a = anh(don.chat);
+    $("#tong").innerHTML = (a ? `<img class="anh-tong" src="${a}" alt="">` : "") + `
+      <div class="dong"><span>Cổ ${don.chat==="titan"?"Titan":"Inox 304"} · ${don.xe}</span><span>${tien(t.gia)}</span></div>
+      <div class="dong"><span>${don.nhan==="ship"?"Phí ship J&T":"Công gắn tại xưởng"}</span><span>${tien(t.phu)}</span></div>
+      <div class="dong lon"><span>Tổng</span><span>${tien(t.tong)}</span></div>
+      <div class="dong coc"><span>Cọc trước (chuyển khoản)</span><span>${tien(t.coc)}</span></div>
+      <div class="dong"><span>${don.nhan==="ship"?"Còn lại, kiểm hàng ok rồi trả":"Còn lại, trả khi gắn xong"}</span><span>${tien(t.conLai)}</span></div>`;
+  }
+}
+
+/* ===== CHỐT ĐƠN ===== */
+function sdtHopLe(s){ return /^(0|\+84)\d{9}$/.test(s.replace(/[\s.]/g,"")); }
+function taoMa(){
+  const d = new Date(), p = n => String(n).padStart(2,"0");
+  return "KT" + p(d.getDate()) + p(d.getMonth()+1) + Math.random().toString(36).slice(2,6).toUpperCase();
+}
+$("#nutChot").addEventListener("click", async () => {
+  const ten = $("#ten").value.trim(), sdt = $("#sdt").value.trim(), dc = $("#diaChi").value.trim();
+  let loi = "";
+  if (!ten) loi = "Anh điền giúp tên người nhận nha.";
+  else if (!sdtHopLe(sdt)) loi = "Số điện thoại chưa đúng, anh kiểm lại giúp em.";
+  else if (don.nhan==="ship" && dc.length < 10) loi = "Anh ghi rõ địa chỉ nhận hàng giúp em nha.";
+  $("#loi").textContent = loi;
+  if (loi){ $("#b5").classList.remove("an"); $("#b5").scrollIntoView({behavior:"smooth"}); return; }
+
+  const t = tinh(), ma = taoMa();
+  const goi = {
+    loai:"don-le", ma, luc:new Date().toISOString(),
+    xe:don.xe, coPo:tenLoai(don.xe, don.nhom), nhom:don.nhom, chatLieu:don.chat==="titan"?"Titan":"Inox 304",
+    nhanHang:don.nhan==="ship"?"Ship J&T":"Gắn tại xưởng",
+    ten, sdt, diaChi: don.nhan==="ship"?dc:"", ghiChu:$("#ghiChu").value.trim(),
+    gia:t.gia, phu:t.phu, tong:t.tong, coc:t.coc, conLai:t.conLai,
+  };
+  $("#nutChot").disabled = true; $("#nutChot").textContent = "Đang gửi…";
+  const ok = await guiDon(goi);
+  $("#nutChot").textContent = "Chốt đơn";
+  if (!ok){ $("#nutChot").disabled = false; $("#loi").textContent = "Mạng chập chờn, anh bấm Chốt đơn lại giúp em."; return; }
+  hienKetQua(goi);
+});
+
+async function guiDon(goi){
+  try { localStorage.setItem("kt-don-cuoi", JSON.stringify(goi)); } catch(e){}
+  if (!CH.urlNhanDon) return true; // bản thử: không gửi đi đâu
+  try {
+    // Apps Script nhận dạng text/plain để khỏi bị chặn CORS
+    await fetch(CH.urlNhanDon, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(goi)});
+    return true;
+  } catch(e){ return false; }
+}
+
+function hienKetQua(g){
+  ["#b1","#b2","#b3","#b4","#b5","#reNhanh"].forEach(s => $(s).classList.add("an"));
+  $("#reNhanh").style.display = "none";
+  $("#dayDuoi").style.display = "none";
+  $("#bKet").classList.remove("an");
+  $("#maDon").textContent = g.ma;
+  $("#soCoc").textContent = tien(g.coc);
+  const noiDung = g.ma;
+  if (CH.maNganHang && CH.soTaiKhoan){
+    const src = `https://img.vietqr.io/image/${encodeURIComponent(CH.maNganHang)}-${encodeURIComponent(CH.soTaiKhoan)}-compact2.png?amount=${g.coc}&addInfo=${encodeURIComponent(noiDung)}&accountName=${encodeURIComponent(CH.tenChuTaiKhoan||"")}`;
+    $("#qr").innerHTML = `<img src="${src}" alt="Mã QR chuyển cọc">`;
+    $("#ck").innerHTML = `
+      <div class="dong"><span>Ngân hàng</span><span>${CH.tenNganHang||CH.maNganHang}</span></div>
+      <div class="dong"><span>Chủ tài khoản</span><span>${CH.tenChuTaiKhoan||""}</span></div>
+      <div class="dong"><span>Số tài khoản</span><span>${CH.soTaiKhoan}<button class="chep" data-chep="${CH.soTaiKhoan}">Chép</button></span></div>
+      <div class="dong"><span>Số tiền</span><span>${tien(g.coc)}</span></div>
+      <div class="dong"><span>Nội dung</span><span>${noiDung}<button class="chep" data-chep="${noiDung}">Chép</button></span></div>`;
+  } else {
+    $("#qr").innerHTML = `<div class="qr-mau">QR MẪU<br><br>Chưa có tài khoản nhận cọc.<br>Xưởng dán tài khoản vào file cau-hinh.js là QR thật hiện ở đây.</div>`;
+    $("#ck").innerHTML = `<div class="dong"><span>Số tiền</span><span>${tien(g.coc)}</span></div><div class="dong"><span>Nội dung chuyển khoản</span><span>${noiDung}</span></div>`;
+  }
+  $("#zaloLe").href = "https://zalo.me/" + (CH.zaloLe || "0372783482");
+  if (!CH.urlNhanDon){
+    $("#teleMau").innerHTML = `<p class="ghi-chu" style="margin-top:16px">Bản thử: tin nhóm Telegram của xưởng sẽ nhận được như sau</p><div class="tele">${tinTelegram(g)}</div>`;
+  }
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+// Giữ giống hệt hàm tinTelegram trong apps-script/Code.gs
+function tinTelegram(g){
+  return `🛒 ĐƠN MỚI ${g.ma}
+${g.xe} · ${g.coPo} · ${g.chatLieu}
+Giá: ${tien(g.gia)} + ${g.nhanHang==="Ship J&T"?"ship":"công gắn"} ${tien(g.phu)} = ${tien(g.tong)}
+Cọc: ${tien(g.coc)} (chờ kiểm tiền) · Còn lại: ${tien(g.conLai)}
+${g.nhanHang}
+👤 ${g.ten} · ${g.sdt}${g.diaChi?"\n📍 "+g.diaChi:""}${g.ghiChu?"\n📝 "+g.ghiChu:""}`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-chep]"); if(!b) return;
+  navigator.clipboard?.writeText(b.dataset.chep); b.textContent = "Đã chép";
+});
+
+/* ===== ĐƯỜNG RẼ ===== */
+$("#reSi").href = "https://zalo.me/" + (CH.zaloSi || "0348686100");
+$("#reSi").target = "_blank";
+$("#reGiaCong").addEventListener("click", e => {
+  e.preventDefault();
+  $("#bGiaCong").classList.remove("an");
+  $("#bGiaCong").scrollIntoView({behavior:"smooth"});
+});
+$("#gcGui").addEventListener("click", async () => {
+  const xe = $("#gcXe").value.trim(), ten = $("#gcTen").value.trim(), sdt = $("#gcSdt").value.trim();
+  let loi = !xe ? "Anh ghi đời xe giúp em nha." : !sdtHopLe(sdt) ? "Số điện thoại chưa đúng, anh kiểm lại giúp em." : "";
+  $("#gcLoi").textContent = loi; if (loi) return;
+  const g = {loai:"gia-cong", ma:taoMa(), luc:new Date().toISOString(), xe, ten, sdt};
+  $("#gcGui").disabled = true;
+  const ok = await guiDon(g);
+  if (!ok){ $("#gcGui").disabled = false; $("#gcLoi").textContent = "Mạng chập chờn, anh bấm gửi lại giúp em."; return; }
+  $("#gcGui").style.display = "none";
+  $("#gcKet").innerHTML = `<p class="ghi-chu" style="color:var(--xanh)">✅ Đã gửi. Thợ xưởng sẽ gọi anh để báo giá.</p>`;
+});
+
+veXe();
+</script>
+</body>
+</html>
