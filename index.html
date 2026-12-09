@@ -77,6 +77,13 @@ textarea{min-height:70px;resize:vertical}
 .anh-tong{width:64px;height:84px;object-fit:cover;border-radius:8px;float:right;margin:0 0 6px 10px}
 .mau-gc{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 4px}
 .mau-gc img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+.xuong{background:var(--the2);border:1.5px solid var(--cam);border-radius:12px;padding:12px;margin-top:10px;font-size:14px}
+.xuong b{display:block;font-size:15px;margin-bottom:2px}
+.xuong a{color:var(--cam);font-weight:700;text-decoration:none;display:inline-block;margin-top:6px}
+.hai-o{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nut.zalo{background:#0068ff;color:#fff;margin-top:14px;font-size:18px;box-shadow:0 6px 20px rgba(0,104,255,.35);display:flex;align-items:center;justify-content:center;gap:10px}
+.nut.zalo .z{background:#fff;color:#0068ff;border-radius:8px;width:30px;height:30px;display:grid;place-items:center;font-weight:900;font-size:17px}
+.nut.zalo small{display:block;font-weight:500;font-size:13px;opacity:.9}
 footer{font-size:12px;color:var(--mo);text-align:center;margin-top:24px}
 </style>
 </head>
@@ -145,6 +152,18 @@ footer{font-size:12px;color:var(--mo);text-align:center;margin-top:24px}
       <label for="diaChi">Địa chỉ nhận hàng</label>
       <textarea id="diaChi" autocomplete="street-address" placeholder="Số nhà, đường, phường/xã, tỉnh/thành"></textarea>
     </div>
+    <div id="oGan" style="display:none">
+      <div class="xuong">
+        <b>📍 Xưởng King Titanium (chi nhánh Quận 9)</b>
+        <span id="diaChiXuong"></span><br>
+        <a id="banDoXuong" target="_blank" rel="noopener">Mở bản đồ chỉ đường →</a>
+      </div>
+      <p class="ghi-chu" style="margin-top:10px">Anh chọn ngày giờ qua gắn. Xưởng nhận cọc trước để bố trí thợ gắn đúng giờ cho anh.</p>
+      <div class="hai-o">
+        <div><label for="ngayGan">Ngày qua gắn</label><input id="ngayGan" type="date"></div>
+        <div><label for="gioGan">Giờ qua gắn</label><input id="gioGan" type="time" step="1800"></div>
+      </div>
+    </div>
     <label for="ghiChu">Ghi chú (không bắt buộc)</label>
     <input id="ghiChu" placeholder="Ví dụ: giao giờ hành chính">
     <div class="loi" id="loi"></div>
@@ -158,8 +177,9 @@ footer{font-size:12px;color:var(--mo);text-align:center;margin-top:24px}
     <p style="margin-top:12px">Chuyển cọc <b class="coc" id="soCoc"></b> để xưởng giữ hàng cho anh</p>
     <div class="qr" id="qr"></div>
     <div class="ck" id="ck"></div>
-    <p class="ghi-chu">Chuyển xong anh không cần làm gì thêm. Nhân viên xưởng kiểm tiền rồi gọi xác nhận cho anh. Phần còn lại anh kiểm hàng ok rồi mới chuyển.</p>
-    <a class="nut phu" id="zaloLe" target="_blank" rel="noopener">Cần hỏi thêm? Nhắn Zalo xưởng</a>
+    <div id="ketGan"></div>
+    <p class="ghi-chu" id="ketGhiChu">Chuyển xong anh không cần làm gì thêm. Nhân viên xưởng kiểm tiền rồi gọi xác nhận cho anh. Phần còn lại anh kiểm hàng ok rồi mới chuyển.</p>
+    <a class="nut zalo" id="zaloLe" target="_blank" rel="noopener"><span class="z">Z</span><span>Cần hỏi thêm? Chat Zalo<small>Xưởng trả lời ngay</small></span></a>
     <div id="teleMau"></div>
   </section>
 
@@ -325,6 +345,7 @@ $("#b4").addEventListener("click", e => {
   don.nhan = b.dataset.nhan;
   $("#b4").querySelectorAll("[data-nhan]").forEach(x => x.classList.toggle("dang", x===b));
   $("#oDiaChi").style.display = don.nhan==="ship" ? "" : "none";
+  $("#oGan").style.display = don.nhan==="gan" ? "" : "none";
   $("#b5").classList.remove("an"); capNhat();
   $("#b5").scrollIntoView({behavior:"smooth", block:"start"});
 });
@@ -354,6 +375,12 @@ function capNhat(){
 }
 
 /* ===== CHỐT ĐƠN ===== */
+const XUONG_Q9 = "26A đường số 7, P. Long Phước, TP HCM";
+function homNay(){ const d = new Date(), p = n => String(n).padStart(2,"0"); return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
+function lichGan(){ const [y,m,d] = $("#ngayGan").value.split("-"); return $("#gioGan").value + " ngày " + d + "/" + m + "/" + y; }
+$("#diaChiXuong").textContent = XUONG_Q9;
+$("#banDoXuong").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(XUONG_Q9);
+$("#ngayGan").min = homNay();
 function sdtHopLe(s){ return /^(0|\+84)\d{9}$/.test(s.replace(/[\s.]/g,"")); }
 function taoMa(){
   const d = new Date(), p = n => String(n).padStart(2,"0");
@@ -365,6 +392,9 @@ $("#nutChot").addEventListener("click", async () => {
   if (!ten) loi = "Anh điền giúp tên người nhận nha.";
   else if (!sdtHopLe(sdt)) loi = "Số điện thoại chưa đúng, anh kiểm lại giúp em.";
   else if (don.nhan==="ship" && dc.length < 10) loi = "Anh ghi rõ địa chỉ nhận hàng giúp em nha.";
+  else if (don.nhan==="gan" && !$("#ngayGan").value) loi = "Anh chọn ngày qua gắn giúp em nha.";
+  else if (don.nhan==="gan" && $("#ngayGan").value < homNay()) loi = "Ngày qua gắn phải từ hôm nay trở đi anh nhé.";
+  else if (don.nhan==="gan" && !$("#gioGan").value) loi = "Anh chọn giờ qua gắn giúp em nha.";
   $("#loi").textContent = loi;
   if (loi){ $("#b5").classList.remove("an"); $("#b5").scrollIntoView({behavior:"smooth"}); return; }
 
@@ -373,7 +403,7 @@ $("#nutChot").addEventListener("click", async () => {
     loai:"don-le", ma, luc:new Date().toISOString(),
     xe:don.xe, coPo:tenLoai(don.xe, don.nhom), nhom:don.nhom, chatLieu:don.chat==="titan"?"Titan":"Inox 304",
     nhanHang:don.nhan==="ship"?"Ship J&T":"Gắn tại xưởng",
-    ten, sdt, diaChi: don.nhan==="ship"?dc:"", ghiChu:$("#ghiChu").value.trim(),
+    ten, sdt, diaChi: don.nhan==="ship" ? dc : "HẸN GẮN TẠI XƯỞNG Q9: " + lichGan(), ghiChu:$("#ghiChu").value.trim(),
     gia:t.gia, phu:t.phu, tong:t.tong, coc:t.coc, conLai:t.conLai,
   };
   $("#nutChot").disabled = true; $("#nutChot").textContent = "Đang gửi…";
@@ -415,6 +445,11 @@ function hienKetQua(g){
     $("#ck").innerHTML = `<div class="dong"><span>Số tiền</span><span>${tien(g.coc)}</span></div><div class="dong"><span>Nội dung chuyển khoản</span><span>${noiDung}</span></div>`;
   }
   $("#zaloLe").href = "https://zalo.me/" + (CH.zaloLe || "0372783482");
+  if (g.nhanHang === "Gắn tại xưởng"){
+    $("#soCoc").parentElement.innerHTML = `Chuyển cọc <b class="coc">${tien(g.coc)}</b> để xưởng bố trí thợ gắn cho anh`;
+    $("#ketGan").innerHTML = `<div class="xuong" style="text-align:left"><b>📅 Lịch gắn: ${lichGan()}</b>📍 ${XUONG_Q9}<br><a href="${$("#banDoXuong").href}" target="_blank" rel="noopener">Mở bản đồ chỉ đường →</a></div>`;
+    $("#ketGhiChu").textContent = "Chuyển xong anh không cần làm gì thêm. Nhân viên xưởng kiểm tiền rồi gọi xác nhận lịch cho anh. Phần còn lại anh trả khi gắn xong.";
+  }
   if (!CH.urlNhanDon){
     $("#teleMau").innerHTML = `<p class="ghi-chu" style="margin-top:16px">Bản thử: tin nhóm Telegram của xưởng sẽ nhận được như sau</p><div class="tele">${tinTelegram(g)}</div>`;
   }
